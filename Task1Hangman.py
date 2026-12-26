@@ -1,6 +1,7 @@
 import random
-words= ["apple","orange","banana","kivi","mango"]
-display_word = random.choice(words)
+import word_file
+import hangman_stages
+display_word = random.choice(word_file.words)
 print (display_word)
 guessed = ["_"] *len(display_word)
 print(guessed)
@@ -32,10 +33,10 @@ while attampts >0 and "_" in guessed :
       print("wrong attempts ", attampts)
 
      print(" ".join(guessed))
+     print(hangman_stages.stage[attampts])
 if "_" not in guessed :
    print ("Congratulation You Win !")
    print("The word was ", display_word)     
 else :
    print("better luck next time ") 
    print("The word was " , display_word)
-
